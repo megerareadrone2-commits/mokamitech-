@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087e75">
+<title>Mokamitech</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#101827;
+ color:white;
+}
+header{
+ background:#087e75;
+ padding:25px 18px;
+}
+header h1{margin:0;font-size:28px}
+header p{margin:8px 0 0;color:#d5fffa}
+main{padding:18px}
+h2{font-size:20px}
+.grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+.card{
+ background:#202d40;
+ padding:20px 10px;
+ border-radius:13px;
+ text-align:center;
+ border:1px solid #34445c;
+}
+.card span{font-size:30px}
+.card h3{font-size:15px}
+input,textarea{
+ width:100%;
+ padding:13px;
+ margin:8px 0;
+ border:0;
+ border-radius:8px;
+ background:#26364b;
+ color:white;
+ font-size:16px;
+}
+button{
+ width:100%;
+ padding:13px;
+ margin:7px 0;
+ border:0;
+ border-radius:8px;
+ background:#0b9688;
+ color:white;
+ font-size:15px;
+ font-weight:bold;
+}
+#result{
+ color:#62e8c9;
+ overflow-wrap:anywhere;
+ margin-top:12px;
+}
+footer{
+ text-align:center;
+ padding:25px;
+ color:#9caabd;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>⚡ MOKAMITECH</h1>
+<p>Your digital world. One platform.</p>
+</header>
+
+<main>
+
+<h2>🚀 My Toolkit</h2>
+
+<div class="grid">
+
+<div class="card" onclick="openTool('calculator')">
+<span>🧮</span>
+<h3>Calculator</h3>
+</div>
+
+<div class="card" onclick="openTool('notes')">
+<span>📝</span>
+<h3>My Notes</h3>
+</div>
+
+<div class="card" onclick="openTool('converter')">
+<span>🔄</span>
+<h3>Converter</h3>
+</div>
+
+<div class="card" onclick="openTool('password')">
+<span>🔐</span>
+<h3>Password Generator</h3>
+</div>
+
+<div class="card" onclick="openTool('study')">
+<span>📚</span>
+<h3>Study Assistant</h3>
+</div>
+
+<div class="card" onclick="openTool('about')">
+<span>💻</span>
+<h3>About Mokamitech</h3>
+</div>
+
+</div>
+
+<section id="workspace" style="margin-top:25px">
+<h2>Welcome!</h2>
+<p>Select a tool above to get started.</p>
+</section>
+
+</main>
+
+<footer>
+MOKAMITECH © 2026
+<br>
+Built for learning and innovation.
+</footer>
+
+<script>
+
+function openTool(tool){
+let w=document.getElementById('workspace');
+
+if(tool==='calculator'){
+w.innerHTML=`
+<h2>🧮 Calculator</h2>
+<input id="calc" placeholder="Example: 25+15*2">
+<button onclick="calculate()">Calculate</button>
+<p id="result"></p>`;
+}
+
+if(tool==='notes'){
+w.innerHTML=`
+<h2>📝 My Notes</h2>
+<textarea id="note" rows="6" placeholder="Write your notes..."></textarea>
+<button onclick="saveNote()">Save Notes</button>
+<p id="result"></p>`;
+document.getElementById('note').value=localStorage.getItem('mokamiNote')||'';
+}
+
+if(tool==='converter'){
+w.innerHTML=`
+<h2>🔄 KM to Metres</h2>
+<input id="km" type="number" placeholder="Enter kilometres">
+<button onclick="convert()">Convert</button>
+<p id="result"></p>`;
+}
+
+if(tool==='password'){
+w.innerHTML=`
+<h2>🔐 Password Generator</h2>
+<button onclick="generate()">Generate Password</button>
+<p id="result"></p>`;
+}
+
+if(tool==='study'){
+w.innerHTML=`
+<h2>📚 Study Assistant</h2>
+<p>Welcome to your learning space!</p>
+<textarea rows="5" placeholder="Enter your study question or topic..."></textarea>
+<p>Use this space to organize your learning.</p>`;
+}
+
+if(tool==='about'){
+w.innerHTML=`
+<h2>💻 About Mokamitech</h2>
+<p>Mokamitech is your personal digital toolkit for learning, productivity and technology.</p>
+<p>Created to make technology easier and more useful.</p>`;
+}
+
+}
+
+function calculate(){
+try{
+let x=document.getElementById('calc').value;
+if(!/^[0-9+*/().% -]+$/.test(x))throw Error();
+let answer=Function('"use strict";return ('+x+')')();
+document.getElementById('result').textContent='Answer: '+answer;
+}catch(e){
+document.getElementById('result').textContent='Invalid calculation';
+}
+}
+
+function saveNote(){
+localStorage.setItem('mokamiNote',document.getElementById('note').value);
+document.getElementById('result').textContent='Notes saved successfully!';
+}
+
+function convert(){
+let n=Number(document.getElementById('km').value);
+document.getElementById('result').textContent=n+' km = '+(n*1000)+' metres';
+}
+
+function generate(){
+let chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$';
+let p='';
+for(let i=0;i<16;i++){
+p+=chars[Math.floor(Math.random()*chars.length)];
+}
+document.getElementById('result').textContent=p;
+}
+
+</script>
+
+</body>
+</html>
